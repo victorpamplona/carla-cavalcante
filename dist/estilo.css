@@ -550,3 +550,9 @@ details[open] .disclosure::after { transform:none; }
   .header, .header.escondido { transform: none !important; }
   .header.is-moving { will-change: auto; }
 }
+
+
+/* Entrada tipográfica do hero — somente quando há suporte a movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.pronto) .hero { visibility: hidden; }
+}
