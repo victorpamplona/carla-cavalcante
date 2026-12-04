@@ -1,3 +1,18 @@
+// Rolagem suave para desktop e âncoras; mantém o toque nativo e respeita movimento reduzido.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!prefersReducedMotion.matches && typeof window.Lenis === 'function') {
+  try {
+    const lenis = new window.Lenis({
+      autoRaf: true,
+      anchors: { offset: -76 },
+      lerp: 0.1
+    });
+    window.siteLenis = lenis;
+  } catch (error) {
+    // Em caso de falha, a rolagem nativa permanece disponível.
+  }
+}
+
 // Entrada do título principal: SplitText mascara as linhas e o GSAP anima uma única vez.
 const hero = document.querySelector('.hero');
 const heroTitle = hero?.querySelector('h1');
