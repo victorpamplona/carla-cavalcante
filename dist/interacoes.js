@@ -62,9 +62,54 @@ if (typeof mobileMenu.showModal === 'function') {
 }
 
 const header = document.querySelector('[data-header]');
-const updateHeader = () => header.classList.toggle('is-scrolled', scrollY > 8);
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
+const mobileMenuIsOpen = () => Boolean(mobileMenu?.open);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastHeaderY = window.scrollY;
+let headerFrame = 0;
+
+function revealHeader() {
+  header.classList.remove('escondido');
+}
+
+header.addEventListener('focusin', revealHeader);
+header.addEventListener('transitionrun', (event) => {
+  if (event.propertyName === 'transform') header.classList.add('is-moving');
+});
+header.addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'transform') header.classList.remove('is-moving');
+});
+mobileMenu?.addEventListener('close', revealHeader);
+mobileMenu?.addEventListener('open', revealHeader);
+
+function updateHeaderOnFrame() {
+  headerFrame = 0;
+  const currentY = Math.max(0, window.scrollY);
+  header.classList.toggle('solido', currentY > 20);
+
+  if (reducedMotion || mobileMenuIsOpen() || header.contains(document.activeElement)) {
+    revealHeader();
+    if (Math.abs(currentY - lastHeaderY) > 6) lastHeaderY = currentY;
+    return;
+  }
+
+  const difference = currentY - lastHeaderY;
+  if (Math.abs(difference) <= 6) return;
+
+  if (currentY <= 120 || difference < -6) {
+    revealHeader();
+  } else if (difference > 6) {
+    header.classList.add('escondido');
+  }
+  lastHeaderY = currentY;
+}
+
+function scheduleHeaderUpdate() {
+  if (headerFrame) return;
+  headerFrame = requestAnimationFrame(updateHeaderOnFrame);
+}
+
+updateHeaderOnFrame();
+window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
 
 const tabList = document.querySelector('[data-tabs]');
 const tabs = Array.from(tabList.querySelectorAll('button'));
