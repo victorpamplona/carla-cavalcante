@@ -1,0 +1,143 @@
+const loader = document.querySelector('[data-loader]');
+
+if (!loader.hidden) {
+  const progress = loader.querySelector('[data-loader-value]');
+  const bar = loader.querySelector('[data-loader-bar]');
+  const portrait = document.querySelector('[data-hero-photo]');
+  let ready = portrait.complete;
+  if (!ready) {
+    portrait.addEventListener('load', () => { ready = true; }, { once: true });
+    portrait.addEventListener('error', () => { ready = true; }, { once: true });
+  }
+
+  const started = performance.now();
+  function tick(now) {
+    if (loader.hidden) return;
+    const elapsed = now - started;
+    const done = elapsed >= 1550 || (elapsed >= 850 && ready);
+    const percent = done ? 100 : Math.min(96, Math.floor(elapsed / 850 * 96));
+    progress.textContent = percent + '%';
+    bar.style.transform = 'scaleX(' + percent / 100 + ')';
+    if (!done) {
+      requestAnimationFrame(tick);
+      return;
+    }
+
+    setTimeout(() => {
+      loader.classList.add('is-complete');
+      document.documentElement.classList.remove('is-loading');
+      setTimeout(() => { loader.hidden = true; }, 250);
+    }, 120);
+  }
+  requestAnimationFrame(tick);
+}
+
+const menuButton = document.querySelector('.menu-toggle');
+const mobileMenu = document.querySelector('#menu-mobile');
+const desktopMenu = document.querySelector('#menu');
+const mobile = matchMedia('(max-width: 800px)');
+
+if (typeof mobileMenu.showModal === 'function') {
+  desktopMenu.classList.add('is-enhanced');
+  menuButton.hidden = false;
+  menuButton.addEventListener('click', () => {
+    mobileMenu.showModal();
+    menuButton.setAttribute('aria-expanded', 'true');
+  });
+  mobileMenu.querySelector('.menu-close').addEventListener('click', () => mobileMenu.close());
+  mobileMenu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+  mobileMenu.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    mobileMenu.close();
+    const href = link.getAttribute('href');
+    if (!href.startsWith('#')) return;
+    const section = document.getElementById(href.slice(1));
+    section.setAttribute('tabindex', '-1');
+    requestAnimationFrame(() => section.focus({ preventScroll: true }));
+  });
+  mobile.addEventListener('change', () => {
+    if (!mobile.matches && mobileMenu.open) mobileMenu.close();
+  });
+}
+
+const header = document.querySelector('[data-header]');
+const updateHeader = () => header.classList.toggle('is-scrolled', scrollY > 8);
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+
+const tabList = document.querySelector('[data-tabs]');
+const tabs = Array.from(tabList.querySelectorAll('button'));
+const panels = tabs.map((tab) => document.getElementById(tab.dataset.target));
+
+function selectCategory(activeTab, focus = false) {
+  tabs.forEach((tab, index) => {
+    const active = tab === activeTab;
+    tab.tabIndex = active ? 0 : -1;
+    tab.setAttribute('aria-selected', String(active));
+    panels[index].hidden = !active;
+  });
+  if (focus) activeTab.focus();
+}
+
+tabList.setAttribute('role', 'tablist');
+tabs.forEach((tab, index) => {
+  tab.setAttribute('role', 'tab');
+  const panel = panels[index];
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
+  tab.addEventListener('click', () => selectCategory(tab));
+  tab.addEventListener('keydown', (event) => {
+    const next = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectCategory(tabs[next], true);
+  });
+});
+selectCategory(tabs[0]);
+tabList.hidden = false;
+
+const contactForm = document.querySelector('[data-contact-form]');
+const nameField = contactForm.elements.namedItem('nome');
+nameField.addEventListener('input', () => nameField.setCustomValidity(''));
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const data = new FormData(contactForm);
+  const name = data.get('nome').trim();
+  if (!name) {
+    nameField.setCustomValidity('Digite seu nome para continuar.');
+    nameField.reportValidity();
+    return;
+  }
+
+  const procedure = data.get('procedimento');
+  const note = data.get('mensagem').trim();
+  const lines = [
+    'Olá, Clínica Carla Cavalcante!',
+    'Meu nome é ' + name + '.',
+    'Procedimento de interesse: ' + procedure + '.',
+  ];
+  if (note) lines.push('Mensagem: ' + note);
+  const whatsapp = new URL(contactForm.dataset.whatsapp);
+  whatsapp.searchParams.set('text', lines.join('\n'));
+  window.location.assign(whatsapp.href);
+});
+contactForm.hidden = false;
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('[data-reveal]').forEach((section) => observer.observe(section));
+}
