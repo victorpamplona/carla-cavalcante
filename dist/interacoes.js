@@ -1,3 +1,37 @@
+const loader = document.querySelector('[data-loader]');
+
+if (!loader.hidden) {
+  const progress = loader.querySelector('[data-loader-value]');
+  const bar = loader.querySelector('[data-loader-bar]');
+  const portrait = document.querySelector('[data-hero-photo]');
+  let ready = portrait.complete;
+  if (!ready) {
+    portrait.addEventListener('load', () => { ready = true; }, { once: true });
+    portrait.addEventListener('error', () => { ready = true; }, { once: true });
+  }
+
+  const started = performance.now();
+  function tick(now) {
+    if (loader.hidden) return;
+    const elapsed = now - started;
+    const done = elapsed >= 1550 || (elapsed >= 850 && ready);
+    const percent = done ? 100 : Math.min(96, Math.floor(elapsed / 850 * 96));
+    progress.textContent = percent + '%';
+    bar.style.transform = 'scaleX(' + percent / 100 + ')';
+    if (!done) {
+      requestAnimationFrame(tick);
+      return;
+    }
+
+    setTimeout(() => {
+      loader.classList.add('is-complete');
+      document.documentElement.classList.remove('is-loading');
+      setTimeout(() => { loader.hidden = true; }, 250);
+    }, 120);
+  }
+  requestAnimationFrame(tick);
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#menu-mobile');
 const desktopMenu = document.querySelector('#menu');
