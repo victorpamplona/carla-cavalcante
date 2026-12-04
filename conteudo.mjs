@@ -6,21 +6,22 @@ export const clinic = {
   instagram: 'https://www.instagram.com/clinicacarlacavalcante/',
   google: 'https://www.google.com/maps/?cid=11895897691212379392',
   visit: {
-    address: '', // Preencher com o endereço confirmado pela clínica.
-    hours: [],
-    mapEmbed: '', // Colar o URL de incorporação confirmado, a partir de Compartilhar no Google Maps.
+    address: 'Alameda São José - Estrela, Castanhal - PA, 68743-130',
+    hours: [['Segunda a sábado', '09:00 às 20:00']],
+    mapEmbed: 'https://www.google.com/maps?q=Alameda%20S%C3%A3o%20Jos%C3%A9%20-%20Estrela%2C%20Castanhal%20-%20PA%2C%2068743-130&output=embed',
   },
-  reviews: { rating: '5,0', total: 37, preview: true, quotes: [] }, // Nota e total da captura no briefing.
+  reviews: { rating: '5,0', total: 37, preview: false, quotes: [] },
 };
 
 export const messages = {
   appointment: 'Olá! Gostaria de agendar uma consulta estética com a Carla Cavalcante.',
   training: 'Olá! Gostaria de conhecer as formações da Carla Cavalcante e saber sobre as próximas turmas.',
   products: 'Olá! Gostaria de saber mais sobre os produtos Bioage disponíveis na clínica.',
-  directions: 'Olá! Vocês podem me enviar o endereço completo da clínica e os horários de atendimento?',
+  directions: 'Olá! Gostaria de confirmar informações para chegar à Clínica Carla Cavalcante.',
 };
 
 export const treatments = [
+  { id: 'consulta', name: 'Consulta estética', entries: [['Consulta estética', 'Uma conversa para entender sua pele, sua rotina e suas necessidades antes de conhecer as possibilidades de cuidado.']] },
   { id: 'faciais', name: 'Estética facial', entries: [
     ['Limpeza de pele', 'Opções Sublime, Premium, Antiacne e para Gestantes. A consulta ajuda a escolher o cuidado mais adequado para sua pele.'],
     ['Peeling Hollywood', 'Protocolo de esfoliação voltado à textura e à luminosidade da pele.'],
@@ -29,6 +30,7 @@ export const treatments = [
     ['Revitalização com Fototerapia LED', 'Uso de luz LED como parte de um protocolo de revitalização da pele.'],
   ] },
   { id: 'corporais', name: 'Estética corporal', entries: [
+    ['Banho de Lua', 'Cuidado estético corporal para quem busca clareamento suave dos pelos, hidratação e luminosidade.'],
     ['Banho de Lua para Gestantes', 'Cuidado corporal adaptado à gestação, mediante avaliação individual.'],
   ] },
   { id: 'remocoes', name: 'Remoções', entries: [
@@ -39,12 +41,12 @@ export const treatments = [
 
 export const courses = [
   {
-    id: 'curso-metodo-sublime', name: 'Método Sublime',
+    id: 'curso-metodo-sublime', number: '01', mark: 'S', audience: 'Para profissionais da estética', name: 'Método Sublime',
     description: 'Aprenda a adaptar protocolos estéticos às características e necessidades de cada pele.',
     action: 'Conhecer o Método Sublime',
   },
   {
-    id: 'curso-banho-de-lua', name: 'Banho de Lua Profissional',
+    id: 'curso-banho-de-lua', number: '02', mark: 'BL', audience: 'Para profissionais da estética', name: 'Banho de Lua Profissional',
     description: 'Formação prática para profissionais da estética que desejam oferecer o Banho de Lua com técnica e padronização.',
     action: 'Conhecer Banho de Lua Profissional',
   },
