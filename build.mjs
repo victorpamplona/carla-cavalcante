@@ -9,7 +9,7 @@ const photo = (name, width, height, alt, options = 'loading="lazy" decoding="asy
   '<img src="./assets/' + name + '.webp" width="' + width + '" height="' + height + '" alt="' + alt + '" ' + options + '>';
 const contact = (message, label, style = 'text-link', attrs = '') =>
   '<a class="' + style + '" href="' + whatsapp(message) + '" ' + external + ' ' + attrs + '>' + label + '</a>';
-const nav = '<a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#procedimentos">Procedimentos</a><a href="#metodo">Método Sublime</a><a href="#cursos">Cursos</a>';
+const nav = '<a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#procedimentos">Procedimentos</a><a href="#metodo">Método Sublime</a><a href="#cursos">Cursos</a><a href="#clinica">A clínica</a>';
 const symbol = photo('marca', 220, 228, '');
 const logo = photo('logo', 500, 149, 'Carla Cavalcante', 'decoding="async"');
 const meeting = contact(messages.appointment, 'Agendar consulta', 'button button--small');
@@ -32,7 +32,9 @@ const treatmentGroups = treatments.map(({ id, name, entries }) => `
   </section>`).join('');
 
 const courseCards = courses.map((course) => `<article class="course" id="${course.id}" data-reveal>
+  <div class="course-visual" aria-hidden="true"><span class="course-number">${course.number}</span><span class="course-mark">${course.mark}</span><span class="course-visual-caption">Formação profissional</span></div>
   <div class="course-copy">
+    <p class="course-audience">${course.audience}</p>
     <h3>${course.name}</h3>
     <p>${course.description}</p>
     ${contact('Olá! Gostaria de saber mais sobre o curso ' + course.name + ' e sobre as próximas turmas.', course.action)}
@@ -50,8 +52,9 @@ const structured = {
   telephone: '+' + clinic.phone,
   description,
   address: {
-    '@type': 'PostalAddress', addressLocality: 'Castanhal', addressRegion: 'PA', addressCountry: 'BR',
+    '@type': 'PostalAddress', streetAddress: 'Alameda São José - Estrela', addressLocality: 'Castanhal', addressRegion: 'PA', postalCode: '68743-130', addressCountry: 'BR',
   },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '20:00' }],
   sameAs: [clinic.instagram],
 };
 
@@ -78,24 +81,6 @@ const page = `<!doctype html>
   <script src="./interacoes.js" defer></script>
 </head>
 <body>
-  <div class="loader" data-loader hidden aria-hidden="true">
-    <div class="loader-inner">
-      ${logo}
-      <div class="loader-meter"><span data-loader-bar></span></div>
-      <span class="loader-percent" data-loader-value>0%</span>
-    </div>
-  </div>
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const intro = document.querySelector('[data-loader]');
-      intro.hidden = false;
-      document.documentElement.classList.add('is-loading');
-      setTimeout(() => {
-        intro.hidden = true;
-        document.documentElement.classList.remove('is-loading');
-      }, 2500);
-    }
-  </script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="header" data-header>
     <div class="shell header-inner">
@@ -123,8 +108,9 @@ const page = `<!doctype html>
       <div class="shell hero-inner">
         <div class="hero-text">
           <p class="eyebrow hero-location">Estética e formação · Castanhal, PA</p>
-          <h1 id="hero-title">Carla <em>Cavalcante</em></h1>
-          <p class="hero-description">Esteticista, mentora e criadora do Método Sublime. Atendimento personalizado e formação para profissionais da estética.</p>
+          <h1 id="hero-title">Cuidado que respeita sua <em>individualidade.</em></h1>
+          <p class="hero-signature">Carla Cavalcante · Estética e formação</p>
+          <p class="hero-description">Conheça os tratamentos da clínica e as formações desenvolvidas para profissionais da estética.</p>
           <div class="actions">
             <a class="button button--light" href="#procedimentos">Ver procedimentos</a>
             <a class="button button--dark-outline" href="#cursos">Conhecer os cursos</a>
@@ -172,6 +158,7 @@ const page = `<!doctype html>
         </div>
         ${treatmentGroups}
         </div>
+        <div class="consultation-callout" data-reveal><div><p class="eyebrow">Não sabe por onde começar?</p><h3>Uma conversa pode ajudar a encontrar o cuidado mais adequado.</h3></div>${contact(messages.appointment, "Conversar sobre uma avaliação", "button button--small")}</div>
       </div>
     </section>
 
@@ -190,11 +177,11 @@ const page = `<!doctype html>
 
     <section class="section home-care" aria-labelledby="home-title">
       <div class="shell home-inner">
-        <p class="home-brand" aria-hidden="true">Bioage</p>
+        <div class="home-brand-panel" data-reveal><p class="home-brand" aria-hidden="true">Bioage</p><span>Cuidados para sua rotina</span><small>Produtos disponíveis na clínica</small></div>
         <div data-reveal>
           <p class="eyebrow">Cuidados em casa</p>
           <h2 id="home-title">O cuidado continua <em>além da clínica.</em></h2>
-          <p>A clínica oferece produtos Bioage para complementar sua rotina de cuidado em casa. A equipe pode orientar você sobre as opções disponíveis.</p>
+          <p>A clínica oferece produtos Bioage para complementar sua rotina de cuidado em casa. Converse com a equipe para conhecer as opções disponíveis e receber orientação.</p>
           ${contact(messages.products, 'Conversar sobre produtos Bioage')}
         </div>
       </div>
@@ -215,15 +202,16 @@ const page = `<!doctype html>
         <div data-reveal>
           <p class="eyebrow">A clínica em Castanhal, PA</p>
           <h2 id="visit-title">Um espaço para <em>cuidar de você.</em></h2>
-          ${visit.address ? `<address>${text(visit.address)}</address>` : ''}
-          ${visit.hours.length ? `<dl class="visit-hours">${visit.hours.map(([day, time]) => `<div><dt>${text(day)}</dt><dd>${text(time)}</dd></div>`).join('')}</dl>` : '<p>Confirme o endereço e os horários de atendimento com a clínica pelo WhatsApp.</p>'}
-          ${contact(messages.directions, 'Pedir endereço e horários')}
+          ${text(visit.address) ? `<address>${text(visit.address)}</address>` : ''}
+          <dl class="visit-hours">${visit.hours.map(([day, time]) => `<div><dt>${text(day)}</dt><dd>${text(time)}</dd></div>`).join('')}</dl>
+          ${contact(messages.directions, 'Confirmar informações pelo WhatsApp')}
+          <a class="text-link visit-route" href="${clinic.google}" ${external}>Abrir localização no Google Maps</a>
         </div>
         <div class="map-panel" data-reveal>
-          ${visit.mapEmbed ? `<iframe title="Localização da Clínica Carla Cavalcante no Google Maps" src="${attr(visit.mapEmbed)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
+          <iframe title="Localização da Clínica Carla Cavalcante no Google Maps" src="${attr(visit.mapEmbed)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           <a class="map-link" href="${clinic.google}" ${external}>
             <span class="map-pin">${mapPin}</span>
-            <span><strong>Google Maps</strong><small>${clinic.city}</small></span>
+            <span><strong>Como chegar</strong><small>${text(visit.address)}</small></span>
           </a>
         </div>
       </div>
@@ -240,7 +228,7 @@ const page = `<!doctype html>
           <p class="review-stars" aria-hidden="true">★★★★★</p>
           <p class="review-rating">${text(reviews.rating)}<span aria-label="de 5">/ 5</span></p>
           <p>${text(reviews.total)} avaliações no Google</p>
-          ${reviews.preview ? '<small>Nota e total da captura usada na prévia.</small>' : ''}
+          
         </div>` : ''}
       </div>
       ${reviews?.quotes?.length ? `<div class="shell review-quotes">${reviews.quotes.map(({ name, quote }) => `<figure><blockquote>${text(quote)}</blockquote><figcaption>${text(name)}</figcaption></figure>`).join('')}</div>` : ''}
@@ -261,11 +249,13 @@ const page = `<!doctype html>
             <h3>Comece a conversa</h3>
             <label for="contact-name">Seu nome</label>
             <input id="contact-name" name="nome" autocomplete="given-name" maxlength="80" required>
-            <label for="contact-service">Procedimento de interesse</label>
+            <label for="contact-service">Assunto de interesse</label>
             <select id="contact-service" name="procedimento" required>
               <option value="">Selecione uma opção</option>
-              <option>Consulta estética</option>
               ${formOptions}
+              <option>Curso Método Sublime</option>
+              <option>Curso Banho de Lua Profissional</option>
+              <option>Produtos Bioage</option>
               <option>Quero ajuda para escolher</option>
             </select>
             <label for="contact-message">Mensagem <span>(opcional)</span></label>
