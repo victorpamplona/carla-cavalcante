@@ -67,6 +67,7 @@ const page = `<!doctype html>
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#f8f7f2">
   <script>document.documentElement.classList.add('js');</script>
+  <script>window.setTimeout(() => document.documentElement.classList.add('pronto'), 1500);</script>
   <link rel="canonical" href="${clinic.site}">
   <link rel="icon" href="./assets/marca.webp" type="image/webp">
   <meta property="og:type" content="website">
@@ -79,6 +80,8 @@ const page = `<!doctype html>
   <link rel="preload" href="./assets/zodiak-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./estilo.css">
   <script type="application/ld+json">${JSON.stringify(structured)}</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
   <script src="./interacoes.js" defer></script>
 </head>
 <body>
