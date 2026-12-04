@@ -247,7 +247,7 @@ const page = `<!doctype html>
         ${reviews ? `<div class="review-score" data-review-card aria-label="Avaliação no Google: nota ${attr(reviews.rating)} de 5, com ${attr(reviews.total)} avaliações">
           <div class="review-score-layout">
             <div class="review-score-summary" aria-hidden="true">
-              <p class="review-rating" data-review-count data-value="${attr(reviews.rating)}">0,0</p>
+              <p class="review-rating" data-review-count data-value="${attr(reviews.rating)}">${text(reviews.rating)}</p>
               <div class="review-stars" aria-hidden="true">${Array.from({ length: 5 }, (_, index) => `<span class="review-star" style="--i:${index}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-star-empty" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-star-fill" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg></span>`).join('')}</div>
               <p class="review-total">${text(reviews.total)} avaliações</p>
             </div>
