@@ -244,11 +244,18 @@ const page = `<!doctype html>
           <h2 id="reputation-title">Experiências de quem <em>já passou por aqui.</em></h2>
           <a class="text-link" href="${clinic.google}" ${external}>Ler as avaliações no Google</a>
         </div>
-        ${reviews ? `<div class="review-score">
-          <p class="review-stars" aria-hidden="true">★★★★★</p>
-          <p class="review-rating">${text(reviews.rating)}<span aria-label="de 5">/ 5</span></p>
-          <p>${text(reviews.total)} avaliações no Google</p>
-          
+        ${reviews ? `<div class="review-score" data-review-card aria-label="Avaliação no Google: nota ${attr(reviews.rating)} de 5, com ${attr(reviews.total)} avaliações">
+          <div class="review-score-layout">
+            <div class="review-score-summary" aria-hidden="true">
+              <p class="review-rating" data-review-count data-value="${attr(reviews.rating)}">0,0</p>
+              <div class="review-stars" aria-hidden="true">${Array.from({ length: 5 }, (_, index) => `<span class="review-star" style="--i:${index}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-star-empty" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-star-fill" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg></span>`).join('')}</div>
+              <p class="review-total">${text(reviews.total)} avaliações</p>
+            </div>
+            <div class="review-distribution" aria-hidden="true">
+              ${reviews.distribution.map((percentage, index) => `<div class="review-distribution-row"><span>${5 - index}★</span><div class="review-bar"><i style="--v:${Number(percentage) / 100};--i:${index}"></i></div><span class="review-percent">${text(percentage)}%</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="review-score-footer"><span>Avaliações públicas no Google</span><a class="button button--small" href="${clinic.google}" ${external}>Ver no Google</a></div>
         </div>` : ''}
       </div>
       ${reviews?.quotes?.length ? `<div class="shell review-quotes">${reviews.quotes.map(({ name, quote }) => `<figure><blockquote>${text(quote)}</blockquote><figcaption>${text(name)}</figcaption></figure>`).join('')}</div>` : ''}
