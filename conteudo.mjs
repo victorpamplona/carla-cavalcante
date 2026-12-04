@@ -10,7 +10,7 @@ export const clinic = {
     hours: [['Segunda a sábado', '09:00 às 20:00']],
     mapEmbed: 'https://www.google.com/maps?q=Alameda%20S%C3%A3o%20Jos%C3%A9%20-%20Estrela%2C%20Castanhal%20-%20PA%2C%2068743-130&output=embed',
   },
-  reviews: { rating: '5,0', total: 37, preview: false, quotes: [] },
+  reviews: { rating: '5,0', total: 37, distribution: [100, 0, 0, 0, 0], preview: false, quotes: [] },
 };
 
 export const messages = {
