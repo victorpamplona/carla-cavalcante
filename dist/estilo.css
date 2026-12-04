@@ -372,3 +372,142 @@ details[open] .disclosure::after { transform:none; }
 .treatment-tabs{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 @media(max-width:800px){.course{grid-template-columns:minmax(0,1fr);gap:18px}.course-visual{min-height:145px;padding:17px}.course-mark{font-size:4.2rem}.consultation-callout{align-items:flex-start;flex-direction:column}.home-brand-panel{min-height:180px}.visit-hours dt{min-width:135px}}
 @media(max-width:520px){.hero h1{font-size:clamp(2.85rem,12.2vw,4.2rem)}.course-visual{min-height:128px}.map-link{left:8px;bottom:8px}}
+
+
+/* Refinamento premium — experiência mobile e narrativa de scroll */
+.scroll-story {
+  position: fixed;
+  z-index: 3;
+  left: max(13px, calc((100vw - 1280px) / 2 - 25px));
+  top: 16vh;
+  width: 1px;
+  height: 68vh;
+  pointer-events: none;
+  opacity: .72;
+  transition: opacity .35s ease;
+}
+.scroll-story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #8b9a83 10%, #8b9a83 90%, transparent);
+}
+.scroll-story__dot {
+  position: absolute;
+  top: 0;
+  left: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9c29b;
+  box-shadow: 0 0 0 4px #d9c29b20, 0 0 18px #d9c29b55;
+  will-change: transform;
+  transition: box-shadow .35s ease, background-color .35s ease;
+}
+.scroll-story[data-tone="dark"] .scroll-story__dot {
+  background: #f0e3c9;
+  box-shadow: 0 0 0 5px #f0e3c91c, 0 0 22px #f0e3c966;
+}
+.scroll-story[data-tone="light"] .scroll-story__dot {
+  background: #506952;
+  box-shadow: 0 0 0 4px #50695218, 0 0 16px #50695245;
+}
+.scroll-story.is-near-end { opacity: 1; }
+.scroll-story.is-near-end .scroll-story__dot {
+  box-shadow: 0 0 0 7px #d9c29b22, 0 0 26px #d9c29b80;
+}
+@media (max-width: 1100px) {
+  .scroll-story { left: 10px; opacity: .48; }
+}
+@media (max-width: 800px) {
+  .scroll-story { display: none; }
+}
+@media (max-height: 620px) and (min-width: 801px) {
+  .scroll-story { top: 12vh; height: 62vh; }
+}
+
+/* Ajustes de toque, leitura e composição em telas menores */
+@media (max-width: 800px) {
+  .section { padding-block: clamp(58px, 10vw, 88px); }
+  .header { z-index: 10; }
+  .header-inner { min-height: 68px; }
+  .brand { min-height: 48px; }
+  .menu-toggle:not([hidden]), .header-appointment .button { min-height: 46px; }
+  .hero-inner { padding-bottom: clamp(32px, 8vw, 48px); }
+  .hero-text { width: 100%; }
+  .hero h1 { max-width: 12ch; text-wrap: balance; }
+  .hero-description { max-width: 34ch; line-height: 1.55; }
+  .actions { align-items: stretch; }
+  .actions .button { min-height: 48px; }
+  .about-copy h2, .experience h2, .section-intro h2,
+  .visit h2, .home-inner h2, .reputation h2, .contact h2 { text-wrap: balance; }
+  .treatment-browser { padding: 14px; border-radius: 18px; }
+  .treatment-tabs { gap: 5px; }
+  .treatment-tabs > button { min-height: 48px; padding-inline: 9px; }
+  summary { min-height: 58px; padding-block: 14px; }
+  .treatment-detail { padding-bottom: 16px; }
+  .consultation-callout { gap: 15px; padding: 22px; }
+  .consultation-callout .button { width: 100%; }
+  .course { border-radius: 18px; }
+  .course-copy { align-items: flex-start; }
+  .course .text-link { min-height: 46px; }
+  .visit-inner { gap: 26px; }
+  .map-panel, .map-panel iframe { min-height: 280px; }
+  .map-link { width: max-content; max-width: calc(100% - 16px); padding: 8px 14px 8px 8px; }
+  .map-link small { max-width: 30ch; }
+  .contact-actions { align-items: stretch; }
+  .contact-actions .button { flex: 1 1 100%; min-height: 49px; }
+  .contact-form { border-radius: 18px; }
+  .contact-form input, .contact-form select, .contact-form textarea { min-height: 49px; font-size: 16px; }
+  .contact-form textarea { min-height: 90px; }
+  .footer nav { gap: 0 12px; }
+  .floating-contact { width: 54px; height: 54px; }
+}
+@media (max-width: 520px) {
+  .shell { width: calc(100% - 36px); }
+  .hero-inner { padding-top: clamp(270px, 79vw, 390px); }
+  .hero-picture img { height: clamp(350px, 105vw, 470px); object-position: 52% 21%; }
+  .hero h1 { max-width: 11.5ch; font-size: clamp(2.8rem, 12vw, 3.8rem); line-height: .98; }
+  .hero-signature { font-size: .82rem; }
+  .hero-description { font-size: .97rem; }
+  .actions { display: grid; grid-template-columns: 1fr; }
+  .actions .button { width: 100%; }
+  .about-figure { max-width: none; }
+  .about-copy h2 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
+  .method h2 { font-size: clamp(3.5rem, 14vw, 5rem); }
+  .method-emblem { width: min(72%, 290px); }
+  .home-brand-panel { min-height: 155px; }
+  .course { padding: 18px; }
+  .course-visual { min-height: 120px; }
+  .course h3 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  .visit-hours dt { min-width: 0; }
+  .map-panel, .map-panel iframe { min-height: 250px; }
+  .map-link { left: 8px; bottom: 8px; }
+  .map-pin { width: 44px; height: 44px; }
+  .review-score { padding: 22px; }
+  .contact-form { padding: 20px; }
+  .copyright { padding-right: 0; }
+}
+@media (max-width: 390px) {
+  .shell { width: calc(100% - 32px); }
+  .header-inner { gap: 0 5px; }
+  .brand img { width: 108px; }
+  .header-appointment .button, .menu-toggle:not([hidden]) { padding-inline: 8px; font-size: .74rem; }
+  .hero-inner { padding-top: 270px; }
+  .hero h1 { font-size: clamp(2.65rem, 11.7vw, 3.25rem); }
+  .eyebrow { font-size: .7rem; letter-spacing: .12em; }
+  .treatment-browser { padding: 11px; }
+  .treatment-tabs { grid-template-columns: 1fr; }
+  .treatment-tabs > button { text-align: left; padding-inline: 13px; }
+}
+@media (max-width: 345px) {
+  .header-appointment { display: none; }
+  .brand img { width: 118px; }
+  .menu-toggle:not([hidden]) { margin-left: auto; }
+  .hero-inner { padding-top: 250px; }
+  .hero h1 { font-size: 2.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-story { display: none; }
+}
