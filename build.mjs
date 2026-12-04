@@ -78,10 +78,12 @@ const page = `<!doctype html>
   <meta property="og:image" content="${clinic.site}assets/carla.webp">
   <meta property="og:image:alt" content="Retrato de Carla Cavalcante">
   <link rel="preload" href="./assets/zodiak-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
   <link rel="stylesheet" href="./estilo.css">
   <script type="application/ld+json">${JSON.stringify(structured)}</script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
   <script src="./interacoes.js" defer></script>
 </head>
 <body>
@@ -110,7 +112,7 @@ const page = `<!doctype html>
       <div class="header-appointment">${meeting}</div>
     </div>
   </header>
-  <dialog class="mobile-menu" id="menu-mobile" aria-label="Menu principal">
+  <dialog class="mobile-menu" id="menu-mobile" aria-label="Menu principal" data-lenis-prevent>
     <div class="shell mobile-menu-inner">
       <div class="mobile-menu-top">
         <a href="#inicio" class="brand" aria-label="Clínica Carla Cavalcante, início">${logo}</a>
