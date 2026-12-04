@@ -556,3 +556,39 @@ details[open] .disclosure::after { transform:none; }
 @media (prefers-reduced-motion: no-preference) {
   .js:not(.pronto) .hero { visibility: hidden; }
 }
+
+
+/* Cartão de reputação: animação progressiva, sem alterar dimensões do layout */
+.review-score { width:100%; min-width:0; }
+.review-score-layout { display:grid; grid-template-columns:minmax(112px,.8fr) minmax(0,1.5fr); align-items:center; gap:clamp(18px,3vw,34px); }
+.review-score-summary { min-width:0; text-align:center; }
+.review-rating { color:var(--forest); font:300 clamp(3.4rem,7vw,5.7rem)/1 var(--display); margin:0 0 9px; font-variant-numeric:tabular-nums; }
+.review-stars { display:flex; justify-content:center; gap:2px; color:inherit; font-size:inherit; letter-spacing:0; }
+.review-star { position:relative; display:block; width:clamp(17px,2vw,22px); aspect-ratio:1; }
+.review-star svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.review-star-empty { fill:#d7dbd5; }
+.review-star-fill { fill:#e6b94f; transform:scale(0) rotate(-40deg); opacity:0; transform-origin:center; }
+.review-total { margin-top:8px; color:var(--copy); font-size:.88rem; }
+.review-distribution { display:grid; gap:9px; min-width:0; }
+.review-distribution-row { display:grid; grid-template-columns:24px minmax(0,1fr) 38px; align-items:center; gap:9px; color:var(--copy); font-size:.82rem; font-variant-numeric:tabular-nums; }
+.review-bar { height:9px; overflow:hidden; border-radius:99px; background:#e1e5df; }
+.review-bar i { display:block; width:100%; height:100%; border-radius:inherit; background:#d9b85c; transform:scaleX(0); transform-origin:left center; }
+.review-percent { text-align:right; }
+.review-score-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:24px; padding-top:17px; border-top:1px solid var(--line); color:var(--copy); font-size:.82rem; }
+.review-score-footer .button { min-height:42px; }
+.js.reviews-motion-ready .review-star-fill { transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .35s ease; transition-delay:calc(var(--i) * .12s); }
+.js.reviews-motion-ready .review-bar i { transition:transform 1.2s cubic-bezier(.2,.75,.25,1); transition-delay:calc(var(--i) * .1s); }
+.js.reviews-motion-ready .review-score:not(.foi) .review-star-fill { transform:scale(0) rotate(-40deg); opacity:0; }
+.js.reviews-motion-ready .review-score:not(.foi) .review-bar i { transform:scaleX(0); }
+.js.reviews-motion-ready .review-score.foi .review-star-fill { transform:scale(1) rotate(0); opacity:1; }
+.js.reviews-motion-ready .review-score.foi .review-bar i { transform:scaleX(var(--v)); }
+@media (max-width:520px) {
+  .review-score-layout { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .review-score-summary { display:grid; justify-items:center; }
+  .review-distribution { gap:8px; }
+  .review-score-footer { align-items:flex-start; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .review-star-fill { transform:scale(1) rotate(0) !important; opacity:1 !important; transition:none !important; }
+  .review-bar i { transform:scaleX(var(--v)) !important; transition:none !important; }
+}
