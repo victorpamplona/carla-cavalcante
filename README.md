@@ -21,7 +21,8 @@ O formulário monta uma mensagem com nome, procedimento e observação opcional 
 
 ## Conteúdo pendente para a versão definitiva
 
-- Atualize `clinic.visit.address`, `clinic.visit.hours` e, quando houver, `clinic.visit.mapEmbed` em `conteudo.mjs`. O mapa aceita a URL de incorporação fornecida pela opção Compartilhar do Google Maps.
-- Confirme a ficha do Google, a nota e o total de avaliações. A prévia usa a captura do briefing. Após a conferência, atualize `clinic.reviews` e ajuste `preview` para `false`. Inclua depoimentos somente com o texto autorizado.
+- Endereço e horário confirmados: Alameda São José - Estrela, Castanhal - PA, 68743-130; segunda a sábado, das 09:00 às 20:00.
+- Nota e total confirmados: 5,0 e 37 avaliações. Depoimentos individuais só devem ser adicionados com texto autorizado.
+- Fotografias de cursos e produtos não foram inventadas; a apresentação usa elementos gráficos tipográficos até que a cliente forneça imagens próprias.
 - Confirme o perfil de Instagram, as informações profissionais e comerciais e as fotos definitivas para os cursos.
 
