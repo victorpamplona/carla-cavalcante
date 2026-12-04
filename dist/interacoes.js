@@ -72,6 +72,39 @@ if (hero && heroTitle) {
   }
 }
 
+
+const reviewCard = document.querySelector('[data-review-card]');
+if (reviewCard) {
+  const reviewValue = reviewCard.querySelector('[data-review-count]');
+  const targetRating = Number(String(reviewValue.dataset.value).replace(',', '.'));
+  const reviewMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (reviewMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reviews-motion-ready');
+    const reviewObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        card.classList.add('foi');
+        const startedAt = performance.now();
+        const duration = 1400;
+        const easeOutCubic = (progress) => 1 - Math.pow(1 - progress, 3);
+        const animateRating = (now) => {
+          const progress = Math.min(1, (now - startedAt) / duration);
+          const value = targetRating * easeOutCubic(progress);
+          reviewValue.textContent = value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+          if (progress < 1) requestAnimationFrame(animateRating);
+        };
+        requestAnimationFrame(animateRating);
+        reviewObserver.unobserve(card);
+      }
+    }, { threshold: 0.4 });
+    reviewObserver.observe(reviewCard);
+  } else {
+    reviewCard.classList.add('foi');
+    reviewValue.textContent = targetRating.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+}
+
 const loader = document.querySelector('[data-loader]');
 
 if (!loader.hidden) {
