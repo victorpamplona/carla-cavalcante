@@ -66,6 +66,7 @@ const page = `<!doctype html>
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta name="theme-color" content="#f8f7f2">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="canonical" href="${clinic.site}">
   <link rel="icon" href="./assets/marca.webp" type="image/webp">
   <meta property="og:type" content="website">
