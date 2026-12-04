@@ -79,6 +79,7 @@ if (reviewCard) {
   const targetRating = Number(String(reviewValue.dataset.value).replace(',', '.'));
   const reviewMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   if (reviewMotion && 'IntersectionObserver' in window) {
+    reviewValue.textContent = '0,0';
     document.documentElement.classList.add('reviews-motion-ready');
     const reviewObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
