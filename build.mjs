@@ -81,6 +81,21 @@ const page = `<!doctype html>
   <script src="./interacoes.js" defer></script>
 </head>
 <body>
+  <div class="loader" data-loader hidden aria-hidden="true">
+    <div class="loader-inner">
+      ${logo}
+      <div class="loader-meter"><span data-loader-bar></span></div>
+      <span class="loader-percent" data-loader-value>0%</span>
+    </div>
+  </div>
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const intro = document.querySelector('[data-loader]');
+      intro.hidden = false;
+      document.documentElement.classList.add('is-loading');
+      document.documentElement.classList.add('is-loading');
+    }
+  </script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="header" data-header>
     <div class="shell header-inner">
