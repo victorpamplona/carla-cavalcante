@@ -141,3 +141,39 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { threshold: 0.18 });
   document.querySelectorAll('[data-reveal]').forEach((section) => observer.observe(section));
 }
+
+
+// Indicador narrativo de progresso: acompanha a rolagem real sem interferir na navegação.
+const scrollStory = document.querySelector('[data-scroll-story]');
+if (scrollStory && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let scrollFrame = 0;
+  const dot = scrollStory.querySelector('.scroll-story__dot');
+  const updateStory = () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      const travel = Math.max(0, scrollStory.clientHeight - dot.offsetHeight);
+      dot.style.transform = 'translate3d(0,' + (travel * progress).toFixed(2) + 'px,0)';
+
+      const marker = window.innerHeight * 0.48;
+      const sections = Array.from(document.querySelectorAll('main section'));
+      const active = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= marker && bounds.bottom > marker;
+      });
+      const darkSection = active && (active.classList.contains('hero') || active.classList.contains('method') || active.classList.contains('contact'));
+      scrollStory.dataset.tone = darkSection ? 'dark' : 'light';
+      scrollStory.classList.toggle('is-near-end', progress > 0.94);
+    });
+  };
+  updateStory();
+  window.addEventListener('scroll', updateStory, { passive: true });
+  window.addEventListener('resize', updateStory, { passive: true });
+  window.addEventListener('load', updateStory, { once: true });
+  if ('ResizeObserver' in window) {
+    const storyResizeObserver = new ResizeObserver(updateStory);
+    storyResizeObserver.observe(document.documentElement);
+  }
+}
