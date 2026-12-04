@@ -1,3 +1,62 @@
+// Entrada do título principal: SplitText mascara as linhas e o GSAP anima uma única vez.
+const hero = document.querySelector('.hero');
+const heroTitle = hero?.querySelector('h1');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+if (hero && heroTitle) {
+  const revealHero = () => document.documentElement.classList.add('pronto');
+  window.setTimeout(revealHero, 1500);
+
+  if (motionPreference.matches && window.gsap && window.SplitText) {
+    try {
+      gsap.registerPlugin(SplitText);
+      const heroMedia = gsap.matchMedia();
+      heroMedia.add('(prefers-reduced-motion: no-preference)', () => {
+        SplitText.create(heroTitle, {
+          type: 'lines',
+          mask: 'lines',
+          autoSplit: true,
+          onSplit(self) {
+            const supporting = [
+              '.hero-location',
+              '.hero-signature',
+              '.hero-description',
+              '.hero .actions'
+            ].map((selector) => hero.querySelector(selector)).filter(Boolean);
+
+            const animated = [...self.lines, ...supporting];
+            const timeline = gsap.timeline({
+              onStart: () => animated.forEach((element) => { element.style.willChange = 'transform, opacity'; }),
+              onComplete: () => animated.forEach((element) => { element.style.willChange = ''; })
+            });
+            timeline.from(self.lines, {
+              yPercent: 110,
+              duration: 1.05,
+              ease: 'expo.out',
+              stagger: 0.12
+            });
+            if (supporting.length) {
+              timeline.from(supporting, {
+                y: 18,
+                autoAlpha: 0,
+                duration: 0.72,
+                ease: 'power3.out',
+                stagger: 0.08
+              }, '-=0.8');
+            }
+            revealHero();
+            return timeline;
+          }
+        });
+      });
+    } catch (error) {
+      revealHero();
+    }
+  } else {
+    revealHero();
+  }
+}
+
 const loader = document.querySelector('[data-loader]');
 
 if (!loader.hidden) {
