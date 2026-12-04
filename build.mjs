@@ -93,7 +93,6 @@ const page = `<!doctype html>
       const intro = document.querySelector('[data-loader]');
       intro.hidden = false;
       document.documentElement.classList.add('is-loading');
-      document.documentElement.classList.add('is-loading');
     }
   </script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -294,6 +293,7 @@ const page = `<!doctype html>
     </div>
     <p class="shell copyright">© ${new Date().getFullYear()} Clínica Carla Cavalcante. Todos os direitos reservados.</p>
   </footer>
+  <div class="scroll-story" data-scroll-story aria-hidden="true"><span class="scroll-story__dot"></span></div>
   ${contact(messages.appointment, whatsappIcon, 'floating-contact', 'aria-label="Agendar consulta pelo WhatsApp"')}
 </body>
 </html>
